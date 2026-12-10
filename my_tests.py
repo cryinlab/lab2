@@ -73,3 +73,15 @@ def test_swagger():
     r = client.get('/apispec_1.json')
     assert r.status_code == 200
     assert '/lottery/' in r.get_json()['paths']
+
+
+# пример из методички: информация о сервисе
+def test_info():
+    r = client.get('/info/version/')
+    assert r.get_json() == {'version': '1.0'}
+
+
+# пример из методички: палитры цветов (Blueprint sitepart)
+def test_colors():
+    r = client.get('/sitepart/colors/rgb/')
+    assert r.get_json() == {'rgb': ['red', 'green', 'blue']}

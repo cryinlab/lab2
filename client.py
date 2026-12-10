@@ -14,6 +14,9 @@ def check(r, code):
 try:
     # документация
     check(requests.get(URL + '/apidocs/'), 200)
+    # примеры из методички
+    check(requests.get(URL + '/info/all/'), 200)
+    check(requests.get(URL + '/sitepart/colors/all/'), 200)
     # все лотереи, отсортированные по призовому фонду по убыванию
     check(requests.get(URL + '/lottery/?sort=prize_fund&order=desc'), 200)
     # статистика по цене билета
